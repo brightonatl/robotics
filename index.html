@@ -1252,11 +1252,11 @@ function observe(){$$(".page.is-active .reveal:not(.is-in)").forEach(function(el
 /* ---------- WhatsApp invite (once, never on the leaderboard screen) ---------- */
 var toast=$("#toast"),toastT=null;
 function hideToast(keepTimer){toast.classList.remove("is-on");if(!keepTimer)clearTimeout(toastT)}
-function dismiss(){hideToast();store("dismissed_wa_popup","1")}
+function dismiss(){hideToast();store("wa_popup_v2","1")}
 $("#toastX").addEventListener("click",dismiss);
 $("#toastLater").addEventListener("click",dismiss);
-$("#toastGo").addEventListener("click",function(){store("dismissed_wa_popup","1");hideToast()});
-if(!store("dismissed_wa_popup")){toastT=setTimeout(function(){if(location.hash!=="#leaderboard")toast.classList.add("is-on")},3000)}
+$("#toastGo").addEventListener("click",function(){store("wa_popup_v2","1");hideToast()});
+if(!store("wa_popup_v2")){toastT=setTimeout(function(){if(location.hash!=="#leaderboard")toast.classList.add("is-on")},3000)}
 
 $("#year").textContent=new Date().getFullYear();
 route();
