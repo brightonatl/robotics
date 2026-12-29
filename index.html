@@ -468,9 +468,11 @@ html:not(.dark) .legacy .kicker{color:#C8F516}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:.45}}
-.next{display:grid;gap:8px;list-style:none;padding:0;margin:0}
-@media (min-width:900px){.next{grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);column-gap:22px}}
-.next__i{display:grid;grid-template-columns:clamp(40px,6vw,56px) 1fr auto;align-items:center;gap:12px;padding:12px 18px 12px 6px;border:1px dashed var(--line-2);border-radius:14px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.next{display:flex;gap:12px;list-style:none;padding:4px 2px 18px;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.next::-webkit-scrollbar{display:none}
+.next.is-drag{cursor:grabbing;scroll-snap-type:none}
+.next__ctl{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}
+.next__i{flex:0 0 min(270px,78%);scroll-snap-align:start;user-select:none;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:16px 16px 16px 6px;border:1px dashed var(--line-2);border-radius:14px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .next__n{font:800 1.2rem/1 var(--f-display);letter-spacing:-.03em;text-align:center;color:var(--ink-3)}
 .next__name{font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .next__meta{font-size:.8rem;color:var(--ink-3);margin-top:2px}
@@ -939,7 +941,8 @@ h1[tabindex]:focus{outline:none}
     
       <div id="nextWrap" hidden>
         <div class="sec-head" style="margin-top:clamp(28px,4vw,44px)"><h2 id="nextTitle">Upcoming Rankers</h2><span class="chip">Next in line for the Top 10</span></div>
-        <ol class="next" id="next" aria-labelledby="nextTitle"></ol>
+        <ol class="next" id="next" aria-labelledby="nextTitle" tabindex="0"></ol>
+        <div class="next__ctl"><button class="icon-btn" type="button" data-slide="-1" aria-label="Previous rankers" style="width:42px;height:42px"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="icon-btn" type="button" data-slide="1" aria-label="Next rankers" style="width:42px;height:42px"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>
       </div>
     </section>
 
@@ -1188,7 +1191,7 @@ function renderBoard(){
   var host=$("#lb"),hero=$("#heroBoard");
   if(D.board===false){host.innerHTML=errNote("The leaderboard","board");hero.innerHTML='<div class="note note--err" style="padding:18px">Leaderboard unavailable right now.</div>';$("#lbStamp").textContent="Offline";$("#heroStamp").textContent="Offline";return}
   if(!D.board)return;
-  var all=D.board,top=all.filter(function(x){return x.rank<=10||false});
+  var all=D.board,top=all.filter(function(x){return x.true});
   top=all.slice(0,10);
   if(!top.length){$("#nextWrap").hidden=true;host.innerHTML=emptyNote("No scores yet. Complete a bounty to get on the board.");hero.innerHTML=emptyNote("No scores yet.");return}
   host.innerHTML=top.map(function(s,i){
@@ -1287,6 +1290,11 @@ function step(tr,dir,wrap){
   tr.scrollBy({left:dir*w,behavior:reduce?"auto":"smooth"});
 }
 
+(function(){var tr=$("#next"),d=false,sx=0,sl=0;
+  tr.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;d=true;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add("is-drag")});
+  window.addEventListener("pointermove",function(e){if(d)tr.scrollLeft=sl-(e.clientX-sx)});
+  window.addEventListener("pointerup",function(){if(d){d=false;tr.classList.remove("is-drag")}})})();
+
 /* ---------- live stats ---------- */
 function countUp(el,to){
   if(el.dataset.v==String(to))return;el.dataset.v=to;
@@ -1322,6 +1330,8 @@ function loadAll(){return Promise.all(Object.keys(SRC).map(function(k){return lo
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-retry]");
   if(b){var k=b.dataset.retry;D[k]=null;load(k);return}
+  var sl=e.target.closest("[data-slide]");
+  if(sl){var nx=$("#next"),it=$(".next__i",nx);if(it)nx.scrollBy({left:+sl.dataset.slide*(it.offsetWidth+12)*2,behavior:reduce?"auto":"smooth"});return}
   var c=e.target.closest("[data-car]");
   if(c){var tr=$("#track");if(tr)step(tr,+c.dataset.car,false)}
 });
