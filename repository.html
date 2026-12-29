@@ -660,6 +660,20 @@ html.dark .wr{background:color-mix(in srgb,var(--c) 20%,var(--surface))}
 @media (max-width:380px){.repo__play{flex-wrap:wrap}.repo__play input{order:-1;flex:1 0 100%}.repo__play span{margin-left:auto}.repo__code{font-size:.75rem;padding:14px}}
 @media (max-height:520px) and (orientation:landscape){.repo__stage:not(.is-zoomed) svg{max-height:92vh}.repo__sim.is-big{gap:8px;padding-block:8px}.repo__sim.is-big .repo__cap,.repo__sim.is-big .wp__s{display:none}.repo__sim.is-big h2{font-size:1rem}.repo__sim.is-big h3{font-size:1.1rem}.repo__sim.is-big .repo__view,.repo__sim.is-big .repo__panel{gap:8px}}
 .sim-big .page,.sim-big main,.sim-big .repo,.sim-big #repoDetail{animation:none!important;transform:none!important;filter:none!important;contain:none!important;will-change:auto!important}
+/* level tabs and search stay under the header while scrolling */
+.repo__tools{position:sticky;top:var(--hh);z-index:30;padding-block:12px;margin-bottom:16px}
+.repo__tools::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.repo__tools.is-stuck::before{border-color:var(--line)}
+#repoGrid{scroll-margin-top:64px;min-height:100vh;align-content:start}
+@media (max-width:900px){
+  .repo__tools{gap:10px}
+  .repo__tools .repo__filter{flex:1 0 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}
+  .repo__filter::-webkit-scrollbar{display:none}
+  .repo__filter button{flex:none}
+  .repo__tools input{flex:1 1 0;min-width:0}
+  #repoGrid{scroll-margin-top:120px}
+}
+@media (max-height:520px) and (orientation:landscape){.repo__tools{flex-wrap:nowrap;padding-block:6px}.repo__tools .repo__filter{flex:0 1 60%;margin:0;padding:2px}#repoGrid{scroll-margin-top:54px}}
 </style>
 </head>
 <body>
@@ -1119,8 +1133,13 @@ function cards(){
   count.textContent=n+(n===1?" project":" projects");
   [].forEach.call(grid.querySelectorAll(".repo__thumb"),function(t){if(io)io.observe(t);else thumb(t)});
 }
-filter.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;level=b.getAttribute("data-l");[].forEach.call(filter.children,function(x){x.setAttribute("aria-pressed",x===b)});cards()});
-search.addEventListener("input",cards);
+filter.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;level=b.getAttribute("data-l");[].forEach.call(filter.children,function(x){x.setAttribute("aria-pressed",x===b)});filter.scrollTo({left:b.offsetLeft-filter.offsetLeft-(filter.clientWidth-b.offsetWidth)/2,behavior:"smooth"});cards();toTop()});
+search.addEventListener("input",function(){cards();toTop()});
+/* when the bar is stuck, a new level or search starts from its first project */
+var tools=filter.parentNode;
+function stuck(){return tools.getBoundingClientRect().top<=parseFloat(getComputedStyle(tools).top)+1}
+function toTop(){if(stuck())grid.scrollIntoView({behavior:"instant",block:"start"})}
+window.addEventListener("scroll",function(){tools.classList.toggle("is-stuck",stuck())},{passive:true});
 cards();
 
 /* ---------- parts list, wiring table and build steps from the same data as the drawing ---------- */
