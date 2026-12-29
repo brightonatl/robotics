@@ -403,7 +403,7 @@ html.dark .legacy p,html.dark .action--dark p{color:var(--ink-2)}
 .win{display:grid;gap:4px 18px;padding:15px 0;border-bottom:1px solid var(--line)}
 .win:last-child{border-bottom:0}
 .win__t{font-weight:700;font-size:1.06rem;line-height:1.3}
-.win__r{display:inline-flex}
+.win__r{display:inline-flex;justify-self:start}
 .win__n{color:var(--ink-3);font-size:.9rem;grid-column:1 / -1}
 .win--feature{padding:22px;margin-bottom:10px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(135deg,var(--red-soft),transparent 60%);border-bottom:1px solid var(--line)}
 .win--feature .win__t{font:700 1.5rem/1.1 var(--f-display);letter-spacing:-.02em}
@@ -412,6 +412,7 @@ html.dark .legacy p,html.dark .action--dark p{color:var(--ink-2)}
   .year{grid-template-columns:minmax(180px,.34fr) 1fr;gap:40px}
   .year__y{position:sticky;top:calc(var(--hh) + 24px);align-self:start}
   .win{grid-template-columns:1fr auto;align-items:center}
+  .win__r{justify-self:end}
 }
 .yr-mini{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding-top:4px}
 .yr-mini__i{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
@@ -980,6 +981,26 @@ h1[tabindex]:focus{outline:none}
       </div>
     </section>
 
+    <section class="year" aria-labelledby="y2627">
+      <h2 class="year__y" id="y2627">2026<span>–27</span></h2>
+      <div>
+        <div class="wins">
+          <div class="win win--feature"><span class="win__t">Samsung Solve for Tomorrow 2026</span><span class="chip chip--red win__r">National Winner (Top 4)</span><span class="win__n">Team morphism won in the Health and Education category at the Grand Finale, New Delhi. The four winning teams share ₹2 crore in incubation grants.</span></div>
+          <div class="win"><span class="win__t">Bharat Innovation Challenge 2.0, LPU Punjab</span><span class="chip chip--accent win__r">Top 100 in India</span><span class="win__n">NeuroMove, national finalist.</span></div>
+          <div class="win"><span class="win__t">SBI Youth Ideathon 2026, IIT Delhi</span><span class="chip chip--accent win__r">Top 60 in India</span><span class="win__n">Sheetal Vaayu, national finalist.</span></div>
+          <div class="win"><span class="win__t">INSEF Regional Fair 2026</span><span class="chip chip--accent win__r">2 Silver, 1 Bronze</span><span class="win__n">Silver for Pranvayu and morphism, Bronze for Sheetal Vaayu, Honourable Mention for NeuroMove.</span></div>
+          <div class="win"><span class="win__t">Science Working Model Competition 5.0, Kalinga University</span><span class="chip chip--accent win__r">First Prize (₹15,000)</span><span class="win__n">morphism also took the Best Model Award among about 100 teams.</span></div>
+          <div class="win"><span class="win__t">Youth Conclave 2026, NIT Raipur</span><span class="chip chip--accent win__r">Second Place (₹7,000)</span><span class="win__n">Sheetal Vaayu placed second among 183 teams. Excellence Awards for ExhoCool and Briskit.</span></div>
+          <div class="win"><span class="win__t">SRIJAN 5.0, Anjaneya University</span><span class="chip chip--accent win__r">First &amp; Second Prize</span><span class="win__n">NeuroMove won the Business Pitch; ExhoCool came second in Model Exhibition.</span></div>
+          <div class="win"><span class="win__t">Excella Fest 2026, CPS Raipur</span><span class="chip chip--accent win__r">Won Both Events</span><span class="win__n">Robo Soccer and Robo Wrestling, Senior and Junior.</span></div>
+          <div class="win"><span class="win__t">World Ozone Day, Regional Science Centre</span><span class="chip chip--accent win__r">First Prize</span><span class="win__n">Sheetal Vaayu, Science Model Presentation.</span></div>
+          <div class="win"><span class="win__t">Vedic Shark Tank</span><span class="chip chip--accent win__r">₹9,000 Startup Funding</span><span class="win__n">Funding for NeuroMove, Talking Stick and Hope.</span></div>
+          <div class="win"><span class="win__t">Brain Wave, Intelligence Fest 2026 (KPS Dunda)</span><span class="chip chip--accent win__r">Second Position</span><span class="win__n">Hope, a QR band that helps find lost children, elderly people and pets.</span></div>
+          <div class="win"><span class="win__t">Xplora 6.0 (KPS Dunda)</span><span class="chip chip--accent win__r">Second Prize (2 events)</span><span class="win__n">Runner-up in Hurdle Mania and Robo Dangal.</span></div>
+        </div>
+      </div>
+    </section>
+
     <section class="year" aria-labelledby="y2526">
       <h2 class="year__y" id="y2526">2025<span>–26</span></h2>
       <div>
@@ -1237,7 +1258,7 @@ function renderComps(){
 }
 
 /* ---------- ATL champs carousel ---------- */
-var car={raf:0,paused:false};
+var car={raf:0};
 /* find the photo link in any column; turn Google Drive share links into direct image links */
 function imgUrl(r){
   for(var i=1;i<r.length;i++){
@@ -1252,7 +1273,9 @@ function renderChamps(){
   var host=$("#champs");
   if(D.champs===false){host.innerHTML=errNote("ATL champions","champs");return}
   if(!D.champs)return;
-  var list=D.champs.filter(function(r){return r[0]});
+  var list=D.champs.filter(function(r){return r[0]}),sig=JSON.stringify(list);
+  if(sig===car.sig&&$("#track"))return; /* same data on a live refresh: keep scrolling */
+  car.sig=sig;
   if(!list.length){host.innerHTML=emptyNote("Champions will appear here soon.");return}
   host.innerHTML='<div class="champs__track" id="track" tabindex="0" role="region" aria-label="ATL champions, scrollable">'+list.map(function(r){
     var rest=r.slice(1).filter(function(x){return x&&!/^https?:\/\//i.test(x)});
@@ -1268,29 +1291,33 @@ function renderChamps(){
 function setupCarousel(){
   var tr=$("#track");if(!tr)return;
   cancelAnimationFrame(car.raf);
-  /* clone the set once so the strip loops seamlessly */
-  var cards=$$(".champ",tr),half=0;
-  function measure(){var f=cards[0],c=tr.querySelector(".champ.clone");half=c?c.offsetLeft-f.offsetLeft:0}
-  if(cards.length>=3&&cards.length*(cards[0].offsetWidth+14)>tr.clientWidth*0.9){
-    cards.forEach(function(c){var k=c.cloneNode(true);k.classList.add("clone");k.setAttribute("aria-hidden","true");k.tabIndex=-1;tr.appendChild(k)});
-    measure();
+  var cards=$$(".champ",tr),half=0,width=0,copies=0,down=false,sx=0,sl=0,pos=0,last=0,SPEED=38; /* pixels per second */
+  /* measured whenever the strip is visible and its width changed, so it also works if it loaded on another tab */
+  function measure(){
+    width=tr.clientWidth;half=0;
+    if(cards.length<3||!width||!cards[0].offsetWidth)return;
+    var set=cards.length>1?cards[cards.length-1].offsetLeft-cards[0].offsetLeft+cards[0].offsetWidth+14:0;
+    var need=Math.ceil(width/set);
+    for(;copies<need;copies++)cards.forEach(function(c){var k=c.cloneNode(true);k.classList.add("clone");k.classList.remove("is-on");k.setAttribute("aria-hidden","true");k.tabIndex=-1;tr.appendChild(k)});
+    half=tr.querySelector(".champ.clone").offsetLeft-cards[0].offsetLeft;
   }
-  var down=false,sx=0,sl=0,hold=0,pos=tr.scrollLeft;
+  /* pause only when the mouse really moves over the strip; a mouse left resting there after a refresh does not count */
+  var mx=null,my=null,over=false;
+  tr.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;if(mx!==null&&(Math.abs(e.clientX-mx)>2||Math.abs(e.clientY-my)>2))over=true;if(mx===null||over){mx=e.clientX;my=e.clientY}});
+  tr.addEventListener("pointerleave",function(){over=false;mx=null});
   tr.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add("is-drag")});
-  window.addEventListener("pointermove",function(e){if(down)tr.scrollLeft=sl-(e.clientX-sx)});
-  window.addEventListener("pointerup",function(){if(down){down=false;tr.classList.remove("is-drag")}});
-  ["mouseenter","focusin"].forEach(function(ev){tr.addEventListener(ev,function(){car.paused=true})});
-  ["mouseleave","focusout"].forEach(function(ev){tr.addEventListener(ev,function(){car.paused=false})});
-  tr.addEventListener("touchstart",function(){car.paused=true},{passive:true});
-  tr.addEventListener("touchend",function(){clearTimeout(hold);hold=setTimeout(function(){car.paused=false},2500)},{passive:true});
-  window.addEventListener("resize",measure);
-  var last=0,SPEED=38; /* pixels per second */
+  car.move=function(e){if(down)tr.scrollLeft=sl-(e.clientX-sx)};
+  car.up=function(){if(down){down=false;tr.classList.remove("is-drag")}};
+  tr.addEventListener("touchstart",function(){car.until=Date.now()+60000},{passive:true});
+  ["touchend","touchcancel"].forEach(function(ev){tr.addEventListener(ev,function(){car.until=Date.now()+2500},{passive:true})});
   function frame(t){
     car.raf=requestAnimationFrame(frame);
     var dt=Math.min(64,t-(last||t));last=t;
-    var busy=car.paused||Date.now()<(car.until||0)||down||document.hidden||!tr.offsetParent||$(".champ.is-on",tr);
-    if(busy){pos=tr.scrollLeft;return}
+    if(document.hidden||!tr.offsetParent)return;
+    if(tr.clientWidth!==width)measure();
     if(!half)return;
+    if(over||down||Date.now()<(car.until||0)||tr.querySelector(".champ.is-on")||tr.querySelector(":focus-visible")){pos=tr.scrollLeft;return}
+    if(Math.abs(tr.scrollLeft-pos)>2)pos=tr.scrollLeft;
     pos+=SPEED*dt/1000;
     if(pos>=half)pos-=half;
     tr.scrollLeft=pos;
@@ -1298,6 +1325,10 @@ function setupCarousel(){
   car.raf=requestAnimationFrame(frame);
   tr._half=function(){return half};
 }
+window.addEventListener("pointermove",function(e){if(car.move)car.move(e)});
+window.addEventListener("pointerup",function(){if(car.up)car.up()});
+/* tapping anywhere else closes an opened card, so the strip carries on */
+document.addEventListener("click",function(e){if(!e.target.closest(".champ"))$$(".champ.is-on").forEach(function(x){x.classList.remove("is-on")})});
 function step(tr,dir){
   var card=$(".champ",tr);if(!card)return;
   var w=card.offsetWidth+14,h=tr._half&&tr._half();
