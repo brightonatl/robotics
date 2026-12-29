@@ -123,7 +123,7 @@ ul,ol{padding:0;list-style:none}
 ::selection{background:var(--volt);color:var(--volt-ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600}
+.skip{position:absolute;left:12px;top:-200px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600}
 .skip:focus{top:12px}
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(18px,4vw,36px)}
 .i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -503,6 +503,42 @@ html.dark .legacy p,html.dark .action--dark p{color:var(--ink-2)}
 .champ:hover .champ__media,.champ:focus-visible .champ__media,.champ.is-on .champ__media{transform:scale(1.05)}
 .champs__track{gap:14px;scroll-snap-type:none}
 .champs__track .champ{scroll-snap-align:none}
+.repo{padding-bottom:clamp(40px,7vw,88px)}
+.repo__promo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:clamp(20px,3vw,32px);margin-bottom:clamp(40px,7vw,88px)}
+.repo__promo h2{font:700 1.5rem/1.2 var(--f-display)}.repo__promo p{color:var(--ink-2)}
+.repo__filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.repo__filter button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 .9rem var(--f-body);cursor:pointer}
+.repo__filter button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:transparent}
+.repo__grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.repo__card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;position:relative}
+.repo__card h2{font:700 1.35rem/1.2 var(--f-display);letter-spacing:-.02em}
+.repo__card p{color:var(--ink-2);font-size:.94rem;flex:1}
+.repo__n{position:absolute;right:20px;top:16px;font:600 1.6rem var(--f-mono);color:var(--line-2)}
+.repo__go{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--accent)}
+#repoDetail{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-top:clamp(24px,4vw,48px)}
+#repoDetail[hidden]{display:none}
+.repo__back{justify-self:start}
+.repo__head{display:grid;gap:12px;justify-items:start}
+.repo__sec{padding:clamp(18px,3vw,32px);display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.repo__sec h2{font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.015em}
+.repo__sec p,.repo__sec li{color:var(--ink-2)}
+.repo__bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.repo__cap{font:600 1.02rem/1.4 var(--f-body);min-height:1.4em}
+.repo__sec p.repo__cap{color:var(--ink)}
+.repo__stage{overflow-x:auto;border-radius:var(--r);background:#F3F5FA;border:1px solid var(--line)}
+.repo__stage svg{display:block;width:100%;height:auto}
+.repo__sec p.repo__hint{font-size:.82rem;color:var(--ink-3)}
+.repo__parts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.repo__parts li{padding:7px 13px;border-radius:999px;background:var(--surface-2);font-size:.88rem}
+.repo__table{overflow-x:auto}
+.repo__table table{width:100%;border-collapse:collapse;font-size:.92rem}
+.repo__table th,.repo__table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.repo__table th{font:600 .68rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.repo__ul{display:grid;gap:8px;padding-left:20px;margin:0}
+.repo__code{margin:0;max-height:480px;overflow:auto;padding:18px;border-radius:var(--r);background:#0B1124;color:#DCE6FF;border:1px solid #1E2A52;font:500 .82rem/1.65 var(--f-mono);tab-size:2}
+.repo__next{display:flex;align-items:center;gap:14px;padding:22px 26px}
+.repo__next span{color:var(--ink-3)}.repo__next b{flex:1;font:700 1.15rem var(--f-display)}
+@media (max-width:1140px){.nav a{padding-inline:8px;font-size:.84rem}}
 h1[tabindex]:focus{outline:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .is-spin .i{animation:spin .8s linear infinite}
@@ -524,7 +560,14 @@ h1[tabindex]:focus{outline:none}
   .sec-head h2,.sec-head h3{white-space:normal}
 }
 
+/* ---------- very small and very large screens ---------- */
+.promo{min-width:0;grid-template-columns:minmax(0,1fr)}
+@media (max-width:360px){.btn{white-space:normal;padding-inline:18px;text-align:center}}
+@media (min-width:1700px){:root{--wrap:1480px}html{font-size:106.25%}}
+@media (min-width:2300px){:root{--wrap:1960px}html{font-size:131.25%}}
+@media (min-width:3400px){:root{--wrap:2960px}html{font-size:200%}}
 </style>
+<script>(function(){function r(){if(/^#repository/.test(location.hash))location.replace("repository.html"+location.hash)}r();addEventListener("hashchange",r)})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -732,7 +775,8 @@ h1[tabindex]:focus{outline:none}
         <span class="row__go">Start Presentation <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span>
       </a>
     </div>
-  </div>
+      <a class="card repo__promo" href="repository.html"><div><h2>Project Repository</h2><p>Arduino projects with wiring, animation, step-by-step build and code.</p></div><span class="btn btn--primary btn--sm">Open repository <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</div>
 </div>
 
 <!-- ================= COMPETITIONS ================= -->
@@ -775,8 +819,8 @@ h1[tabindex]:focus{outline:none}
       <div class="card action action--dark">
         <span class="kicker"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg> Open Project Repository</span>
         <h2 class="h3">Everything we've built, open to all</h2>
-        <p>We believe in open-source learning. Find all our students' project documentation, circuit diagrams, code files and build instructions in our public Notion repository.</p>
-        <div><a class="btn btn--white" href="https://delicate-laugh-77f.notion.site/Project-Repository-34174e5a0212822cad4981ba36f8f532" target="_blank" rel="noopener noreferrer">Access Repository on Notion <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        <p>We believe in open-source learning. Find all our students' project documentation, circuit diagrams, code files and build instructions in our Project Repository.</p>
+        <div><a class="btn btn--white" href="repository.html">Open Project Repository <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
 
@@ -1027,7 +1071,7 @@ h1[tabindex]:focus{outline:none}
         <ul>
           <li><a href="https://brightoninternational.in/robotics/" target="_blank" rel="noopener noreferrer">Official website</a></li>
           <li><a href="https://brightonproject.netlify.app/" target="_blank" rel="noopener noreferrer">Projects directory</a></li>
-          <li><a href="https://delicate-laugh-77f.notion.site/Project-Repository-34174e5a0212822cad4981ba36f8f532" target="_blank" rel="noopener noreferrer">Project repository</a></li>
+          <li><a href="https://delicate-laugh-77f.notion.site/Project-Repository-34174e5a0212822cad4981ba36f8f532" target="_blank" rel="noopener noreferrer">Notion repository</a></li>
           <li><a href="https://whatsapp.com/channel/0029VbB0SO9Jpe8Z6wFijl2t" target="_blank" rel="noopener noreferrer">WhatsApp channel</a></li>
         </ul>
       </div>
@@ -1302,7 +1346,7 @@ var PAGES=["home","learn","competitions","projects","leaderboard","fame","about"
 var BASE_TITLE="Brighton Robotics Lab | ATL Brighton International School Raipur";
 var first=true;
 function route(){
-  var h=(location.hash||"#home").slice(1).toLowerCase();if(PAGES.indexOf(h)<0)h="home";
+  var h=(location.hash||"#home").slice(1).toLowerCase().split("/")[0];if(PAGES.indexOf(h)<0)h="home";
   $$(".page").forEach(function(p){p.classList.toggle("is-active",p.id==="page-"+h)});
   $$("[data-page]").forEach(function(a){if(a.dataset.page===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   var pg=$("#page-"+h);
