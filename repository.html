@@ -713,8 +713,7 @@ html.dark .wr{background:color-mix(in srgb,var(--c) 20%,var(--surface))}
       <a href="index.html#home" data-page="home">Home</a>
       <a href="index.html#learn" data-page="learn">Learn</a>
       <a href="index.html#competitions" data-page="competitions">Competitions</a>
-      <a href="index.html#projects" data-page="projects">Projects</a>
-      <a href="repository.html" data-page="repository" aria-current="page">Repository</a>
+      <a href="index.html#projects" data-page="projects" aria-current="page">Projects</a>
       <a href="index.html#leaderboard" data-page="leaderboard">Leaderboard</a>
       <a href="index.html#fame" data-page="fame">Wall of Fame</a>
       <a href="index.html#about" data-page="about">About</a>
@@ -730,8 +729,7 @@ html.dark .wr{background:color-mix(in srgb,var(--c) 20%,var(--surface))}
   <a href="index.html#home" data-page="home">Home <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <a href="index.html#learn" data-page="learn">Learn <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <a href="index.html#competitions" data-page="competitions">Competitions <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  <a href="repository.html" data-page="repository" aria-current="page">Project Repository <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  <a href="index.html#projects" data-page="projects">Projects <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="index.html#projects" data-page="projects" aria-current="page">Projects <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <a href="index.html#leaderboard" data-page="leaderboard">Leaderboard <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <a href="index.html#fame" data-page="fame">Wall of Fame <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <a href="index.html#about" data-page="about">About <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -744,7 +742,7 @@ html.dark .wr{background:color-mix(in srgb,var(--c) 20%,var(--surface))}
   <div class="wrap repo">
     <div id="repoList">
       <header class="page-head">
-        <span class="kicker">Build</span>
+        <a class="textlink repo__up" href="index.html#projects">← Projects</a>
         <h1 class="title" tabindex="-1">Project Repository</h1>
         <p class="lede">80 Arduino Uno projects, from a first blink to complete smart systems. Each one has a breadboard picture, an animation, build steps and code.</p>
       </header>
@@ -768,7 +766,7 @@ html.dark .wr{background:color-mix(in srgb,var(--c) 20%,var(--surface))}
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="index.html#learn">Learn</a></li><li><a href="index.html#competitions">Competitions</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="repository.html">Project Repository</a></li><li><a href="index.html#leaderboard">Leaderboard</a></li><li><a href="index.html#fame">Wall of Fame</a></li><li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#learn">Learn</a></li><li><a href="index.html#competitions">Competitions</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#leaderboard">Leaderboard</a></li><li><a href="index.html#fame">Wall of Fame</a></li><li><a href="index.html#about">About</a></li>
         </ul>
       </div>
       <div>
@@ -1164,7 +1162,7 @@ function open(id){
   var pl=plan(p,t,d),total=pl.reduce(function(a,q){return a+q.rows.length},0),N=pl.length+1;
   function sec(h,b){return'<section class="card repo__sec"><h2>'+h+'</h2>'+b+'</section>'}
   function ul(a,g){g=g||"ul";return"<"+g+' class="repo__ul">'+a.map(function(x){return"<li>"+e(x)+"</li>"}).join("")+"</"+g+">"}
-  detail.innerHTML='<a class="textlink repo__back" href="#repository">← All projects</a>'+
+  detail.innerHTML='<a class="textlink repo__back" href="#repository">← Project Repository</a>'+
     '<header class="repo__head"><span class="chip chip--accent">'+e(p.level)+'</span><h1 class="title">'+e(p.title)+'</h1><p class="lede">'+e(p.about)+'</p></header>'+
     '<section class="card repo__sec repo__sim" id="simBox"><div class="repo__bar"><h2>Wiring and animation</h2><div class="repo__btns"><span class="repo__zoom" role="group" aria-label="Zoom"><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit">Fit</button><button type="button" id="zIn" aria-label="Zoom in">+</button></span><button type="button" class="btn btn--ghost btn--sm" id="simSave">Save picture</button><button type="button" class="btn btn--ghost btn--sm" id="simBig">Full screen</button></div></div>'+
     '<div class="repo__work"><div class="repo__view"><div class="repo__stage" tabindex="0" id="simStage" role="group" aria-label="Wiring picture, scrolls sideways">'+d.svg+'</div>'+
