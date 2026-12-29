@@ -579,6 +579,17 @@ h1[tabindex]:focus{outline:none}
 .promo .chip{justify-self:start}
 .pillar{align-content:start}
 @media (min-width:1100px){.mentor{gap:12px;padding:16px}.mentor__m{font-size:.8rem;gap:6px}}
+/* ---------- Learn: YouTube playlists ---------- */
+.vids{margin-bottom:clamp(32px,5vw,64px)}
+.vids__g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.vid{display:flex;align-items:center;gap:22px;padding:clamp(20px,2.4vw,30px);transition:transform .25s var(--ease)}
+.vid:hover{transform:translateY(-3px)}
+.vid__p{flex:none;width:76px;height:54px;border-radius:15px;display:grid;place-items:center;background:var(--red-fill)}
+.vid__p svg{width:28px;height:28px;fill:#fff}
+.vid__b{display:grid;gap:5px;min-width:0;color:var(--ink-2)}
+.vid__b b{font:700 1.4rem/1.15 var(--f-display);letter-spacing:-.02em;color:var(--ink)}
+.vid__go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:700;color:var(--accent)}
+@media (max-width:420px){.vid{gap:16px;align-items:flex-start}.vid__p{width:58px;height:42px;border-radius:12px}}
 </style>
 <script>(function(){function r(){if(/^#repository/.test(location.hash))location.replace("repository.html"+location.hash)}r();addEventListener("hashchange",r)})()</script>
 </head>
@@ -788,7 +799,20 @@ h1[tabindex]:focus{outline:none}
         <span class="row__go">Start Presentation <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span>
       </a>
     </div>
-      <a class="card repo__promo" href="repository.html"><div><h2>Project Repository</h2><p>Arduino projects with wiring, animation, step-by-step build and code.</p></div><span class="btn btn--primary btn--sm">Open repository <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    <section class="vids" aria-labelledby="vidsH">
+      <div class="sec-head"><h2 id="vidsH">Video Playlists</h2></div>
+      <div class="vids__g">
+        <a class="card vid" href="https://www.youtube.com/playlist?list=PLKqxYjKHv200" target="_blank" rel="noopener noreferrer">
+          <span class="vid__p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          <span class="vid__b"><b>Arduino Projects</b><span>Watch Arduino projects being built, then make them yourself.</span><span class="vid__go">Watch playlist <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span></span>
+        </a>
+        <a class="card vid" href="https://www.youtube.com/playlist?list=PLD_wfpV2lOwM" target="_blank" rel="noopener noreferrer">
+          <span class="vid__p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          <span class="vid__b"><b>Component Working</b><span>See how sensors, motors and other parts work.</span><span class="vid__go">Watch playlist <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+      <a class="card repo__promo" href="repository.html"><div><h2>Project Repository</h2><p>Arduino, micro:bit and circuit projects with wiring, animation and step-by-step builds.</p></div><span class="btn btn--primary btn--sm">Open repository <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 </div>
 </div>
 
