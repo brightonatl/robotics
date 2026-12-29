@@ -563,9 +563,21 @@ h1[tabindex]:focus{outline:none}
 /* ---------- very small and very large screens ---------- */
 .promo{min-width:0;grid-template-columns:minmax(0,1fr)}
 @media (max-width:360px){.btn{white-space:normal;padding-inline:18px;text-align:center}}
-@media (min-width:1700px){:root{--wrap:1480px}html{font-size:106.25%}}
-@media (min-width:2300px){:root{--wrap:1960px}html{font-size:131.25%}}
-@media (min-width:3400px){:root{--wrap:2960px}html{font-size:200%}}
+/* balanced layout: content uses about 85% of the screen, and type grows with the screen so it stays in proportion */
+@media (min-width:1000px){:root{--wrap:max(1000px,86vw)}html{font-size:max(100%,.86vw)}.wrap{padding-inline:24px}}
+.bounties{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+@media (min-width:1100px){
+  #compActive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  #compActive>:only-child,#compActive>:last-child:nth-child(odd){grid-column:1/-1}
+  .about{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
+  .prose{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3vw,64px)}
+  .prose>.pull,.prose>div{grid-column:1/-1}
+  .mentors{grid-template-columns:repeat(auto-fit,minmax(min(100%,18.5rem),1fr))}
+  .row__d,.pillar p{max-width:72ch}
+}
+.promo .chip{justify-self:start}
+.pillar{align-content:start}
+@media (min-width:1100px){.mentor{gap:12px;padding:16px}.mentor__m{font-size:.8rem;gap:6px}}
 </style>
 <script>(function(){function r(){if(/^#repository/.test(location.hash))location.replace("repository.html"+location.hash)}r();addEventListener("hashchange",r)})()</script>
 </head>
