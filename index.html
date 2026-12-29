@@ -386,6 +386,8 @@ html:not(.dark) .legacy .kicker{color:#C8F516}
 .legacy h2{font:800 clamp(2rem,5vw,3.6rem)/1 var(--f-display);letter-spacing:-.035em;max-width:16ch}
 .legacy p{max-width:56ch;color:color-mix(in srgb,var(--bg) 80%,transparent);font-size:1.08rem}
 .legacy .btn{background:var(--volt);color:var(--volt-ink)}
+html.dark .legacy,html.dark .action--dark{background:linear-gradient(150deg,#1A2344,#111830);color:var(--ink);border:1px solid var(--line-2)}
+html.dark .legacy p,html.dark .action--dark p{color:var(--ink-2)}
 .champs{position:relative}
 .champs__track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
 .champs__track::-webkit-scrollbar{display:none}
@@ -522,47 +524,6 @@ h1[tabindex]:focus{outline:none}
   .sec-head h2,.sec-head h3{white-space:normal}
 }
 
-/* ---------- arduino simulator ---------- */
-.sim{padding-bottom:clamp(36px,6vw,72px)}
-.sim__head{display:grid;gap:12px;margin-bottom:22px;max-width:70ch}
-.sim__grid{display:grid;gap:18px}
-@media (min-width:1020px){.sim__grid{grid-template-columns:1.12fr .88fr;align-items:start}}
-.sim__stage{position:relative;border-radius:var(--r-lg);overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#17224A 0%,#0A0F22 62%,#070B16 100%);border:1px solid var(--line-2);box-shadow:var(--shadow-up,0 24px 48px -24px rgba(0,0,0,.4))}
-.sim__canvas{position:relative;height:clamp(320px,62vw,480px)}
-.sim__canvas canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.sim__canvas canvas:active{cursor:grabbing}
-.sim__hint{position:absolute;left:14px;top:12px;font:600 .68rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#9FB0E8;pointer-events:none;max-width:70%}
-.sim__view{position:absolute;right:12px;top:10px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#DCE5FF;font:600 .72rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.06)}
-.sim__view:hover{background:rgba(255,255,255,.14)}
-.sim__fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#C5D0F5;font-size:.95rem}
-.sim__bar{display:grid;gap:14px;padding:16px 18px;background:var(--surface);border-top:1px solid var(--line);grid-template-columns:1fr}
-@media (min-width:640px){.sim__bar{grid-template-columns:1fr auto;align-items:center}}
-.sim__pot{display:grid;gap:6px}
-.sim__pot label{display:flex;justify-content:space-between;font:600 .74rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.sim__pot input[type=range]{width:100%;accent-color:var(--accent-fill,#3556F4);height:28px}
-.sim__push{min-height:52px;padding:0 26px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface-2);font-weight:700;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.sim__push.is-down,.sim__push:active{background:var(--red-fill,#E5372E);color:#fff;border-color:transparent;transform:translateY(1px)}
-.sim__pins{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 16px;background:var(--surface);border-top:1px solid var(--line)}
-.sim__pin{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:var(--surface-2);font:600 .74rem/1 var(--f-mono);color:var(--ink-2);border:1px solid transparent}
-.sim__pin i{width:9px;height:9px;border-radius:50%;background:var(--line-2);transition:background .12s,box-shadow .12s}
-.sim__pin b{color:var(--ink);min-width:3.2ch;display:inline-block}
-.sim__pin[data-on="1"] i{background:var(--c,#3556F4);box-shadow:0 0 10px var(--c,#3556F4)}
-.sim__code{display:grid;gap:12px}
-.sim__tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sim__tools select{flex:1 1 170px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 .9rem var(--f-body)}
-.sim__editor{width:100%;min-height:330px;resize:vertical;padding:16px;border-radius:var(--r);border:1px solid #1E2A52;background:#0B1124;color:#DCE6FF;font:500 .84rem/1.6 var(--f-mono);tab-size:2;white-space:pre;overflow:auto}
-.sim__editor:focus{outline:2px solid var(--accent);outline-offset:2px}
-.sim__serial{border-radius:var(--r);background:#060A18;border:1px solid #1E2A52;color:#9BF5B8;font:500 .8rem/1.5 var(--f-mono);padding:12px 14px;height:130px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-.sim__serial .err{color:#FF8E86}
-.sim__serial:empty::before{content:"Serial monitor: output from Serial.println() shows here.";color:#5F6D9E}
-.sim__cap{font:600 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;margin-bottom:-4px}
-.sim__wiring{margin-top:18px;padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);display:grid;gap:10px;font-size:.92rem;color:var(--ink-2)}
-.sim__wiring ul{display:flex;flex-wrap:wrap;gap:8px 18px}
-.sim__wiring code,.sim details code{font:600 .82rem var(--f-mono);color:var(--ink)}
-.sim details{font-size:.9rem;color:var(--ink-2)}
-.sim summary{cursor:pointer;font-weight:700;color:var(--ink)}
-.sim details p{margin-top:8px;line-height:1.7}
-@media (max-width:520px){.sim__hint{display:none}}
 </style>
 </head>
 <body>
@@ -745,68 +706,7 @@ h1[tabindex]:focus{outline:none}
       <h1 class="title" tabindex="-1">Learning Center</h1>
       <p class="lede">Modules, tutorials and resources to build your robotics and ATL Brighton science knowledge, step by step.</p>
     </header>
-    <section class="sim" id="sim" aria-labelledby="simTitle">
-      <div class="sim__head">
-        <span class="kicker"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg> Try it in your browser</span>
-        <h2 class="title" id="simTitle" style="font-size:clamp(1.9rem,4.4vw,3rem)">3D Arduino Simulator</h2>
-        <p class="lede">Write Arduino code, press Run, and watch a virtual Uno blink LEDs, read a button and a knob, and print to the Serial Monitor. Drag to rotate the board.</p>
-      </div>
-      <div class="sim__grid">
-        <div>
-          <div class="sim__stage">
-            <div class="sim__canvas" id="simCanvas" role="img" aria-label="3D model of an Arduino Uno wired to three LEDs, a push-button and a potentiometer on a breadboard">
-              <div class="sim__hint">Drag to rotate · scroll to zoom · click the button</div>
-              <button class="sim__view" type="button" id="simView">Reset view</button>
-              <div class="sim__fallback" id="simLoading">Loading 3D board…</div>
-            </div>
-            <div class="sim__bar">
-              <div class="sim__pot">
-                <label for="simPot"><span>Potentiometer (A0)</span><span id="simPotVal">512</span></label>
-                <input type="range" id="simPot" min="0" max="1023" value="512">
-              </div>
-              <button class="sim__push" type="button" id="simPush">Hold: push-button (D2)</button>
-            </div>
-            <div class="sim__pins" id="simPins" aria-label="Live pin states">
-              <span class="sim__pin" data-pin="13" style="--c:#FF4A3D"><i></i>D13 <b>LOW</b></span>
-              <span class="sim__pin" data-pin="12" style="--c:#FFC21A"><i></i>D12 <b>LOW</b></span>
-              <span class="sim__pin" data-pin="11" style="--c:#2EE06E"><i></i>D11 <b>LOW</b></span>
-              <span class="sim__pin" data-pin="2" style="--c:#8CA0FF"><i></i>D2 <b>—</b></span>
-              <span class="sim__pin" data-pin="A0" style="--c:#8CA0FF"><i></i>A0 <b>512</b></span>
-            </div>
-          </div>
-          <div class="sim__wiring">
-            <strong style="color:var(--ink)">How it's wired</strong>
-            <ul>
-              <li><code>D13</code> red LED (and the board's own “L” LED)</li>
-              <li><code>D12</code> yellow LED</li>
-              <li><code>D11</code> green LED (PWM, so <code>analogWrite</code> dims it)</li>
-              <li><code>D2</code> push-button</li>
-              <li><code>A0</code> potentiometer</li>
-            </ul>
-          </div>
-        </div>
-        <div class="sim__code">
-          <div class="sim__tools">
-            <label class="sr-only" for="simPreset" style="position:absolute;left:-9999px">Example sketch</label>
-            <select id="simPreset" aria-label="Example sketch"></select>
-            <button class="btn btn--primary btn--sm" type="button" id="simRun"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg> Run</button>
-            <button class="btn btn--ghost btn--sm" type="button" id="simStop">Stop</button>
-            <button class="btn btn--ghost btn--sm" type="button" id="simReset" title="Restore this example's original code">Reset code</button>
-          </div>
-          <div class="sim__cap"><span>sketch.ino</span><span id="simState">Stopped</span></div>
-          <textarea class="sim__editor" id="simCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Arduino sketch code"></textarea>
-          <div class="sim__cap"><span>Serial monitor</span><button type="button" id="simClear" style="font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--accent)">Clear</button></div>
-          <div class="sim__serial" id="simSerial" role="log" aria-live="off"></div>
-          <details>
-            <summary>What can the simulator run?</summary>
-            <p>Standard Arduino C++ basics: <code>setup()</code> and <code>loop()</code>, variables, <code>if</code>/<code>for</code>/<code>while</code>, your own functions and arrays, and these calls: <code>pinMode</code>, <code>digitalWrite</code>, <code>digitalRead</code>, <code>analogWrite</code> (pins 3, 5, 6, 9, 10, 11), <code>analogRead(A0)</code>, <code>delay</code>, <code>millis</code>, <code>map</code>, <code>constrain</code>, <code>random</code>, <code>Serial.begin/print/println</code>. Libraries, classes and pointers aren't supported. It is a learning tool, not a replacement for the real board.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <div class="sec-head" style="margin-bottom:18px"><h2>Study guides &amp; tutorials</h2></div>
-    <div class="rows" style="margin-bottom:clamp(40px,7vw,88px)">
+        <div class="rows" style="margin-bottom:clamp(40px,7vw,88px)">
       <a class="row" href="https://kunalurkude.super.site/robotics/arduino-projects" target="_blank" rel="noopener noreferrer">
         <span class="row__n">01</span>
         <h2 class="row__t">Basics of Arduino</h2>
