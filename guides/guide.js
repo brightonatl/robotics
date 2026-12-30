@@ -26,3 +26,4 @@ $("#year").textContent=new Date().getFullYear();
 })();
 document.addEventListener("click",function(e){var b=e.target.closest("#codeCopy");if(!b)return;function done(x){b.textContent=x;setTimeout(function(){b.textContent="Copy code"},1800)}
 if(navigator.clipboard)navigator.clipboard.writeText(document.querySelector(".repo__code").textContent).then(function(){done("Copied")},function(){done("Select and copy")});else done("Select and copy")});
+document.querySelectorAll(".glist .more a").forEach(function(a){if(/154/.test(a.textContent))a.firstChild.nodeValue="See all projects "});

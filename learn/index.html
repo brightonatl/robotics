@@ -184,11 +184,12 @@ main{flex:1}
 .hero{position:relative;padding-block:clamp(36px,6vw,76px) clamp(48px,7vw,96px);overflow:hidden}
 .hero__traces{position:absolute;inset:0;z-index:-1;opacity:.9;pointer-events:none;-webkit-mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%)}
 .hero__traces path{fill:none;stroke:var(--line-2);stroke-width:1.3}
-/* the glow only fades in and out: cheap for the browser */
-.hero__glow{animation:glow 3.4s ease-in-out infinite alternate;will-change:opacity}
-.hero__traces .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:150 260}
-.hero__traces .pulse.b{stroke-dashoffset:-190;stroke:var(--red-fill)}
-.hero__traces .pulse.c{stroke-dashoffset:-90}
+/* moving lines: they pause while the top of the page is off the screen */
+.hero__traces .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:60 900;animation:trace 7s linear infinite}
+.hero__glow{will-change:transform}
+.hero__glow.is-off .pulse{animation-play-state:paused}
+.hero__traces .pulse.b{animation-delay:-2.4s;stroke:var(--red-fill)}
+.hero__traces .pulse.c{animation-delay:-4.6s}
 .hero__traces circle{fill:var(--bg);stroke:var(--line-2);stroke-width:1.3}
 .hero__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
 .hero__copy{display:grid;gap:26px;justify-items:start}
@@ -527,7 +528,7 @@ h1[tabindex]:focus{outline:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .is-spin .i{animation:spin .8s linear infinite}
 @keyframes shimmer{to{transform:translateX(100%)}}
-@keyframes glow{from{opacity:.15}to{opacity:.95}}
+@keyframes trace{to{stroke-dashoffset:-960}}
 /* soft change between pages */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
@@ -707,8 +708,8 @@ h1[tabindex]:focus{outline:none}
         </a>
       </div>
     </section>
-      <a class="card repo__promo" href="../mechanix/"><div><h2>Mechanix Machines</h2><p>Build 12 working machines from the metal kit, from a truck to a crane, with moving 3D models.</p></div><span class="btn btn--primary btn--sm">See the machines <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a class="card repo__promo" href="../project-repository/"><div><h2>Project Repository</h2><p>Arduino, micro:bit and circuit projects with wiring, animation and step-by-step builds.</p></div><span class="btn btn--primary btn--sm">Open repository <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-<section class="glist"><div class="sec-head"><h2>Good first projects</h2></div><ul><li><a href="../guides/blinking-led-arduino/"><b>Blinking LED</b><span>The first program every maker writes: one LED blinking once a second.</span></a></li><li><a href="../guides/traffic-light-arduino/"><b>Traffic Light</b><span>Three LEDs take turns like a real signal.</span></a></li><li><a href="../guides/breathing-led-arduino/"><b>Breathing LED</b><span>An LED fades in and out smoothly, like a sleeping laptop light.</span></a></li><li><a href="../guides/electronic-dice-arduino/"><b>Electronic Dice</b><span>Press the button to roll: the LEDs shuffle, slow down and stop on a number from 1 to 6.</span></a></li><li><a href="../guides/parking-sensor-arduino/"><b>Parking Sensor</b><span>Works like a car&#x27;s reverse sensor: the closer you get, the faster it beeps.</span></a></li><li><a href="../guides/motion-sensor-light-arduino/"><b>Motion Sensor Light</b><span>The light turns on when someone walks in and off a few seconds after they leave.</span></a></li><li><a href="../guides/beating-heart-microbit/"><b>Beating Heart</b><span>A heart grows and shrinks on the screen, just like a heartbeat.</span></a></li><li><a href="../guides/first-light-circuit/"><b>First Light</b><span>The simplest circuit: a battery, a resistor and an LED.</span></a></li></ul><div class="more"><a class="textlink" href="../project-repository/">See all 154 projects <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section></div>
+      <a class="card repo__promo" href="../mechanix/"><div><h2>Mechanix Machines</h2><p>Build 24 working machines from the metal kit, by hand or with a BO motor, with moving 3D models.</p></div><span class="btn btn--primary btn--sm">See the machines <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a class="card repo__promo" href="../project-repository/"><div><h2>Project Repository</h2><p>Arduino, micro:bit and circuit projects with wiring, animation and step-by-step builds.</p></div><span class="btn btn--primary btn--sm">Open repository <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+<section class="glist"><div class="sec-head"><h2>Good first projects</h2></div><ul><li><a href="../guides/blinking-led-arduino/"><b>Blinking LED</b><span>The first program every maker writes: one LED blinking once a second.</span></a></li><li><a href="../guides/traffic-light-arduino/"><b>Traffic Light</b><span>Three LEDs take turns like a real signal.</span></a></li><li><a href="../guides/breathing-led-arduino/"><b>Breathing LED</b><span>An LED fades in and out smoothly, like a sleeping laptop light.</span></a></li><li><a href="../guides/electronic-dice-arduino/"><b>Electronic Dice</b><span>Press the button to roll: the LEDs shuffle, slow down and stop on a number from 1 to 6.</span></a></li><li><a href="../guides/parking-sensor-arduino/"><b>Parking Sensor</b><span>Works like a car&#x27;s reverse sensor: the closer you get, the faster it beeps.</span></a></li><li><a href="../guides/motion-sensor-light-arduino/"><b>Motion Sensor Light</b><span>The light turns on when someone walks in and off a few seconds after they leave.</span></a></li><li><a href="../guides/beating-heart-microbit/"><b>Beating Heart</b><span>A heart grows and shrinks on the screen, just like a heartbeat.</span></a></li><li><a href="../guides/first-light-circuit/"><b>First Light</b><span>The simplest circuit: a battery, a resistor and an LED.</span></a></li></ul><div class="more"><a class="textlink" href="../project-repository/">See all projects <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section></div>
 </div>
 
 
@@ -1057,6 +1058,8 @@ $("#toastGo").addEventListener("click",function(){store("wa_popup_v2","1");hideT
 if(!store("wa_popup_v2")){toastT=setTimeout(function(){if(!$("#page-leaderboard"))toast.classList.add("is-on")},3000)}
 
 $("#year").textContent=new Date().getFullYear();
+/* ---------- home: pause the moving lines when they are off the screen ---------- */
+(function(){var g=$(".hero__glow");if(g&&"IntersectionObserver"in window)new IntersectionObserver(function(e){g.classList.toggle("is-off",!e[e.length-1].isIntersecting)}).observe(g)})();
 observe();
 fromSaved();
 loadAll();
