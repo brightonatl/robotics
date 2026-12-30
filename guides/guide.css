@@ -649,6 +649,8 @@ html.dark .wr{background:color-mix(in srgb,var(--c) 20%,var(--surface))}
 .box__p button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (min-width:1000px){.is-solo .repo__work{grid-template-columns:minmax(0,1fr)!important}.is-solo .repo__work::after{display:none}.is-solo .repo__stage svg{max-height:max(320px,min(calc(100vh - 330px),900px))}}
 .repo__sec .btn svg{flex:none}
+
+.repo__mx{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#EEF2F8;border-bottom:1px solid var(--line)}
 /* ---------- links to project guides ---------- */
 .glist{margin-bottom:clamp(40px,7vw,88px)}
 .glist ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
