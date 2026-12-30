@@ -28,6 +28,8 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://atlbrighton.netlify.app/#website","name":"Brighton Robotics Lab","alternateName":"ATL Brighton","url":"https://atlbrighton.netlify.app/","inLanguage":"en-IN","publisher":{"@type":"EducationalOrganization","@id":"https://atlbrighton.netlify.app/#lab","name":"Brighton Robotics Lab","alternateName":["ATL Brighton","Brighton Robotics","Brighton ATL"],"description":"The Atal Tinkering Lab (ATL) and robotics lab of Brighton International School, Raipur, Chhattisgarh, India.","url":"https://atlbrighton.netlify.app/","logo":"https://atlbrighton.netlify.app/icon-512.png","image":"https://atlbrighton.netlify.app/og.png","address":{"@type":"PostalAddress","streetAddress":"Brighton International School, Near Vidhan Sabha, Ama Seoni","addressLocality":"Raipur","addressRegion":"Chhattisgarh","postalCode":"492101","addressCountry":"IN"},"parentOrganization":{"@type":"School","name":"Brighton International School, Raipur","url":"https://brightoninternational.in/"},"sameAs":["https://brightoninternational.in/robotics/","https://whatsapp.com/channel/0029VbB0SO9Jpe8Z6wFijl2t"],"knowsAbout":["Robotics","STEM Education","Arduino","BBC micro:bit","Atal Tinkering Lab","Electronics","Internet of Things"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://atlbrighton.netlify.app/"},{"@type":"ListItem","position":2,"name":"About","item":"https://atlbrighton.netlify.app/about/"}]},{"@type":"AboutPage","@id":"https://atlbrighton.netlify.app/about/#page","url":"https://atlbrighton.netlify.app/about/","name":"About ATL Brighton | Atal Tinkering Lab in Raipur","description":"About the robotics program, IdeaBox initiative and mentors at ATL Brighton, the Atal Tinkering Lab of Brighton International School, Raipur, Chhattisgarh.","isPartOf":{"@id":"https://atlbrighton.netlify.app/#website"},"about":{"@id":"https://atlbrighton.netlify.app/#lab"},"inLanguage":"en-IN"}]}</script>
 
+<!-- pages are fetched when the pointer rests on a link, so they open at once -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <!-- Apply saved theme before first paint (no flash) -->
 <script>
 (function () {
@@ -90,8 +92,8 @@ html.dark{
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 16px)}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;transition:background-color .3s,color .3s}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+body::before{content:"";position:absolute;inset:0 0 auto;height:100vh;z-index:-1;pointer-events:none;background-image:linear-gradient(to bottom,transparent,var(--bg) 75%),radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:100% 100%,26px 26px}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -143,7 +145,7 @@ a.card:hover,.card.lift:hover{transform:translateY(-4px);border-color:var(--line
 .ico-tile--purple{background:var(--purple-soft);color:var(--purple)}
 
 /* ---------- header ---------- */
-.top{position:sticky;top:0;z-index:50;height:var(--hh);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:50;height:var(--hh);background:var(--bg);view-transition-name:top;border-bottom:1px solid var(--line)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;font:800 1.18rem/1 var(--f-display);letter-spacing:-.025em}
 .brand__mark{width:36px;height:36px;flex:none}
@@ -168,7 +170,7 @@ html:not(.dark) .nav a[aria-current="page"]::after{background:var(--accent);box-
 /* ---------- pages ---------- */
 main{flex:1}
 .page{display:none}
-.page.is-active{display:block;animation:rise .55s var(--ease) both}
+.page.is-active{display:block}
 .page-head{padding-block:clamp(40px,7vw,84px) clamp(24px,4vw,44px);display:grid;gap:18px}
 .section{padding-block:clamp(40px,7vw,88px)}
 .rule{height:1px;background:var(--line);border:0;margin:0}
@@ -182,9 +184,11 @@ main{flex:1}
 .hero{position:relative;padding-block:clamp(36px,6vw,76px) clamp(48px,7vw,96px);overflow:hidden}
 .hero__traces{position:absolute;inset:0;z-index:-1;opacity:.9;pointer-events:none;-webkit-mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%)}
 .hero__traces path{fill:none;stroke:var(--line-2);stroke-width:1.3}
-.hero__traces .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:60 900;animation:trace 7s linear infinite}
-.hero__traces .pulse.b{animation-delay:-2.4s;stroke:var(--red-fill)}
-.hero__traces .pulse.c{animation-delay:-4.6s}
+/* the glow only fades in and out: cheap for the browser */
+.hero__glow{animation:glow 3.4s ease-in-out infinite alternate;will-change:opacity}
+.hero__traces .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:150 260}
+.hero__traces .pulse.b{stroke-dashoffset:-190;stroke:var(--red-fill)}
+.hero__traces .pulse.c{stroke-dashoffset:-90}
 .hero__traces circle{fill:var(--bg);stroke:var(--line-2);stroke-width:1.3}
 .hero__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
 .hero__copy{display:grid;gap:26px;justify-items:start}
@@ -357,7 +361,7 @@ html:not(.dark) .action--dark .kicker{color:#C8F516}
 
 /* ---------- wall of fame ---------- */
 .legacy{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:clamp(26px,5vw,56px);background:var(--ink);color:var(--bg);display:grid;gap:18px;justify-items:start;isolation:isolate}
-.legacy::after{content:"";position:absolute;inset:auto -10% -60% 30%;height:120%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--volt) 38%,transparent),transparent);filter:blur(20px)}
+.legacy::after{content:"";position:absolute;inset:auto -10% -60% 30%;height:120%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--volt) 38%,transparent),transparent)}
 .legacy .kicker{color:var(--volt)}
 html:not(.dark) .legacy .kicker{color:#C8F516}
 .legacy h2{font:800 clamp(2rem,5vw,3.6rem)/1 var(--f-display);letter-spacing:-.035em;max-width:16ch}
@@ -467,7 +471,7 @@ html.dark .legacy p,html.dark .action--dark p{color:var(--ink-2)}
 .champ__base{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:56px 20px 18px;color:#fff;background:linear-gradient(to top,rgba(8,10,20,.62),transparent);transition:opacity .5s ease}
 .champ.no-photo .champ__base{color:var(--ink);background:none}
 .champ__base b{font:600 1.15rem/1.2 var(--f-display);letter-spacing:-.015em;display:block}
-.champ__glass{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;padding:16px 18px 18px;border-radius:20px;color:var(--ink);background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border:1px solid color-mix(in srgb,#fff 40%,transparent);display:grid;gap:4px;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.champ__glass{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;padding:16px 18px 18px;border-radius:20px;color:var(--ink);background:color-mix(in srgb,var(--surface) 95%,transparent);border:1px solid color-mix(in srgb,#fff 40%,transparent);display:grid;gap:4px;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .champ__glass small{font:600 .64rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .champ__glass b{font:600 1.1rem/1.2 var(--f-display);letter-spacing:-.015em}
 .champ__glass p{font-size:.9rem;line-height:1.4;color:var(--ink-2)}
@@ -481,6 +485,8 @@ html.dark .legacy p,html.dark .action--dark p{color:var(--ink-2)}
 .champ:hover .champ__media,.champ:focus-visible .champ__media,.champ.is-on .champ__media{transform:scale(1.05)}
 .champs__track{gap:14px;scroll-snap-type:none}
 .champs__track .champ{scroll-snap-align:none}
+.champs__row{display:flex;gap:14px;flex:none;width:max-content;max-width:none;will-change:transform}
+.champs__row .champ{flex:0 0 min(250px,70vw)}
 .repo{padding-bottom:clamp(40px,7vw,88px)}
 .repo__promo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:clamp(20px,3vw,32px);margin-bottom:clamp(40px,7vw,88px)}
 .repo__promo h2{font:700 1.5rem/1.2 var(--f-display)}.repo__promo p{color:var(--ink-2)}
@@ -521,8 +527,12 @@ h1[tabindex]:focus{outline:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .is-spin .i{animation:spin .8s linear infinite}
 @keyframes shimmer{to{transform:translateX(100%)}}
-@keyframes trace{to{stroke-dashoffset:-960}}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+@keyframes glow{from{opacity:.15}to{opacity:.95}}
+/* soft change between pages */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -871,7 +881,7 @@ function imgUrl(r){
   for(var i=1;i<r.length;i++){
     var u=(r[i]||"").trim();if(!/^https?:\/\//i.test(u))continue;
     var m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([\w-]+)/);
-    if(m)u="https://drive.google.com/thumbnail?id="+m[1]+"&sz=w800";
+    if(m)u="https://drive.google.com/thumbnail?id="+m[1]+"&sz=w500";
     return safeUrl(u);
   }
   return "";
@@ -884,33 +894,32 @@ function renderChamps(){
   if(sig===car.sig&&$("#track"))return; /* same data on a live refresh: keep scrolling */
   car.sig=sig;
   if(!list.length){host.innerHTML=emptyNote("Champions will appear here soon.");return}
-  host.innerHTML='<div class="champs__track" id="track" tabindex="0" role="region" aria-label="ATL champions, scrollable">'+list.map(function(r){
+  host.innerHTML='<div class="champs__track" id="track" tabindex="0" role="region" aria-label="ATL champions, scrollable"><div class="champs__row">'+list.map(function(r){
     var rest=r.slice(1).filter(function(x){return x&&!/^https?:\/\//i.test(x)});
     var img=imgUrl(r),det=rest[0]||"ATL Champion",tag=rest[1]||"ATL Champ";
     var ini=r[0].split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase();
     return '<article class="card champ'+(img?"":" no-photo")+'" tabindex="0" aria-label="'+esc(r[0])+': '+esc(det)+'">'+
-      '<div class="champ__media"><span class="champ__init" aria-hidden="true">'+esc(ini)+'</span>'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var c=this.closest(\'.champ\');c.classList.add(\'no-photo\');this.remove()">':"")+'</div>'+
+      '<div class="champ__media"><span class="champ__init" aria-hidden="true">'+esc(ini)+'</span>'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var c=this.closest(\'.champ\');c.classList.add(\'no-photo\');this.remove()">':"")+'</div>'+
       '<div class="champ__base"><b>'+esc(r[0])+'</b></div>'+
       '<div class="champ__glass"><small>'+esc(tag)+'</small><b>'+esc(r[0])+'</b><p>'+esc(det)+'</p></div></article>';
-  }).join("")+'</div><div class="champs__ctl"><button class="icon-btn" type="button" data-car="-1" aria-label="Previous champions" style="width:42px;height:42px">'+ic("left")+'</button><button class="icon-btn" type="button" data-car="1" aria-label="Next champions" style="width:42px;height:42px">'+ic("right")+'</button></div>';
+  }).join("")+'</div></div><div class="champs__ctl"><button class="icon-btn" type="button" data-car="-1" aria-label="Previous champions" style="width:42px;height:42px">'+ic("left")+'</button><button class="icon-btn" type="button" data-car="1" aria-label="Next champions" style="width:42px;height:42px">'+ic("right")+'</button></div>';
   setupCarousel();
 }
 function setupCarousel(){
   var tr=$("#track");if(!tr)return;
-  cancelAnimationFrame(car.raf);
-  var cards=$$(".champ",tr),half=0,width=0,copies=0,down=false,sx=0,sl=0,pos=0,last=0,SPEED=38; /* pixels per second */
-  /* measured whenever the strip is visible and its width changed, so it also works if it loaded on another tab */
+  cancelAnimationFrame(car.raf);if(car.stop)car.stop();
+  var row=tr.firstElementChild,cards=$$(".champ",tr),half=0,width=0,copies=0,down=false,sx=0,sl=0,pos=0,last=0,shown=false,running=false,SPEED=38; /* pixels per second */
+  /* measured when the strip is on screen and when its width changes, never while it is moving */
   function measure(){
     width=tr.clientWidth;half=0;
     if(cards.length<3||!width||!cards[0].offsetWidth)return;
-    var set=cards.length>1?cards[cards.length-1].offsetLeft-cards[0].offsetLeft+cards[0].offsetWidth+14:0;
-    var need=Math.ceil(width/set);
-    for(;copies<need;copies++)cards.forEach(function(c){var k=c.cloneNode(true);k.classList.add("clone");k.classList.remove("is-on");k.setAttribute("aria-hidden","true");k.tabIndex=-1;tr.appendChild(k)});
-    half=tr.querySelector(".champ.clone").offsetLeft-cards[0].offsetLeft;
+    var set=cards[cards.length-1].offsetLeft-cards[0].offsetLeft+cards[0].offsetWidth+14,need=Math.ceil(width/set);
+    for(;copies<need;copies++)cards.forEach(function(c){var k=c.cloneNode(true);k.classList.add("clone");k.classList.remove("is-on");k.setAttribute("aria-hidden","true");k.tabIndex=-1;row.appendChild(k)});
+    half=row.querySelector(".champ.clone").offsetLeft-cards[0].offsetLeft;
   }
   /* pause only when the mouse really moves over the strip; a mouse left resting there after a refresh does not count */
   var mx=null,my=null,over=false;
-  tr.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;if(mx!==null&&(Math.abs(e.clientX-mx)>2||Math.abs(e.clientY-my)>2))over=true;if(mx===null||over){mx=e.clientX;my=e.clientY}});
+  tr.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;if(mx!==null&&(Math.abs(e.clientX-mx)>2||Math.abs(e.clientY-my)>2))over=true;if(mx===null||over){mx=e.clientX;my=e.clientY}},{passive:true});
   tr.addEventListener("pointerleave",function(){over=false;mx=null});
   tr.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add("is-drag")});
   car.move=function(e){if(down)tr.scrollLeft=sl-(e.clientX-sx)};
@@ -918,18 +927,21 @@ function setupCarousel(){
   tr.addEventListener("touchstart",function(){car.until=Date.now()+60000},{passive:true});
   ["touchend","touchcancel"].forEach(function(ev){tr.addEventListener(ev,function(){car.until=Date.now()+2500},{passive:true})});
   function frame(t){
+    if(!running)return;
     car.raf=requestAnimationFrame(frame);
     var dt=Math.min(64,t-(last||t));last=t;
-    if(document.hidden||!tr.offsetParent)return;
-    if(tr.clientWidth!==width)measure();
     if(!half)return;
-    if(over||down||Date.now()<(car.until||0)||tr.querySelector(".champ.is-on")||tr.querySelector(":focus-visible")){pos=tr.scrollLeft;return}
-    if(Math.abs(tr.scrollLeft-pos)>2)pos=tr.scrollLeft;
-    pos+=SPEED*dt/1000;
-    if(pos>=half)pos-=half;
-    tr.scrollLeft=pos;
+    if(over||down||Date.now()<(car.until||0)||tr.querySelector(".champ.is-on,:focus-visible")){if(pos!==null){row.style.transform="";pos=null}return}
+    if(pos===null)pos=tr.scrollLeft;
+    pos+=SPEED*dt/1000;if(pos>=half)pos-=half;
+    /* whole pixels scroll, the part in between slides, so the movement has no steps */
+    var w=Math.floor(pos);if(w!==car.w){tr.scrollLeft=w;car.w=w}
+    row.style.transform="translate3d("+(w-pos).toFixed(2)+"px,0,0)";
   }
-  car.raf=requestAnimationFrame(frame);
+  function run(){var go=shown&&!document.hidden;if(go===running)return;running=go;last=0;cancelAnimationFrame(car.raf);if(go){car.w=-1;pos=null;car.raf=requestAnimationFrame(frame)}}
+  var ro=new ResizeObserver(function(){if(tr.clientWidth!==width)measure()}),so=new IntersectionObserver(function(e){shown=e[e.length-1].isIntersecting;run()});
+  ro.observe(tr);so.observe(tr);document.addEventListener("visibilitychange",run);
+  car.stop=function(){running=false;ro.disconnect();so.disconnect();document.removeEventListener("visibilitychange",run)};
   tr._half=function(){return half};
 }
 window.addEventListener("pointermove",function(e){if(car.move)car.move(e)});
@@ -967,6 +979,7 @@ var RENDER={board:[renderBoard,renderStats,renderStamp],bounty:[renderBounties,r
 var PARSE={board:parseBoard,bounty:function(r){return r.filter(function(x){return x[0]})},comps:function(r){return r.filter(function(x){return x[0]})},champs:function(r){return r}};
 function load(k,quiet){
   return fetchRows(SRC[k]).then(function(rows){
+    store("sheet_"+k,JSON.stringify(rows));
     var data=PARSE[k](rows);
     // keep the carousel position steady: don't rebuild when nothing changed
     if(JSON.stringify(data)===JSON.stringify(D[k]))return;
@@ -976,6 +989,8 @@ function load(k,quiet){
     if(!D[k]){D[k]=false;RENDER[k].forEach(function(f){f()})}   // only show an error if there's nothing to show
   }).then(function(){if(k==="board"&&D.board){stamp=new Date();renderStamp()}});
 }
+/* show the last saved copy at once, then the live sheet replaces it if something changed */
+function fromSaved(){Object.keys(SRC).forEach(function(k){try{var rows=JSON.parse(store("sheet_"+k)||"null");if(rows&&rows.length){D[k]=PARSE[k](rows);RENDER[k].forEach(function(f){f()})}}catch(e){D[k]=null}})}
 /* load only the sheets that this page shows */
 var SHOW={board:"#lb,#heroBoard,[data-stat=students]",bounty:"#bounties,[data-stat=bounties]",comps:"#compActive,[data-stat=comps]",champs:"#champs,[data-stat=champs]"};
 function loadAll(){return Promise.all(Object.keys(SRC).filter(function(k){return $(SHOW[k])}).map(function(k){return load(k)}))}
@@ -1029,6 +1044,7 @@ if(!store("wa_popup_v2")){toastT=setTimeout(function(){if(!$("#page-leaderboard"
 
 $("#year").textContent=new Date().getFullYear();
 observe();
+fromSaved();
 loadAll();
 })();
 </script>
