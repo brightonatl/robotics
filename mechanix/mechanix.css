@@ -1,0 +1,35 @@
+/* ---------- Mechanix pages ---------- */
+.mx{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.mx__stage{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#EEF2F8;border:1px solid var(--line)}
+.mx__stage img,.mx__stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}
+.mx__stage canvas{cursor:grab}.mx__stage canvas:active{cursor:grabbing}
+.mx__stage.is-3d img{visibility:hidden}
+.mx__zoom{position:absolute;right:10px;bottom:10px;z-index:2;display:none;border:1px solid #CBD3E0;border-radius:999px;overflow:hidden;background:#fff}
+.is-3d .mx__zoom{display:inline-flex}.mx__zoom button{min-width:44px;height:42px;padding:0 12px;border:0;background:none;color:#0B1220;font:700 .95rem var(--f-body);cursor:pointer}.mx__zoom button+button{border-left:1px solid #CBD3E0}
+.mx__side{display:grid;align-content:start;gap:14px}
+.mx__side .k{font:700 .92rem var(--f-body);color:var(--accent)}
+.mx__side h2{font:700 clamp(1.5rem,2.4vw,2rem)/1.12 var(--f-display);letter-spacing:-.025em}
+.mx__side p{color:var(--ink-2)}.mx__txt{min-height:6.2em;display:grid;gap:10px;align-content:start}
+.mx__bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden}.mx__bar i{display:block;height:100%;background:var(--accent-fill);transition:width .4s var(--ease)}
+.mx__btn{display:flex;flex-wrap:wrap;gap:10px}.mx__btn .btn{flex:1 1 130px}.mx__btn .btn:disabled{opacity:.45}.mx__btn [hidden]{display:none}
+.no3d+.mx__side .mx__btn,.no3d+.mx__side .mx__bar{display:none}
+@media (min-width:1000px){.mx{grid-template-columns:minmax(0,1.7fr) minmax(18rem,.8fr);gap:32px}.mx__stage{aspect-ratio:auto;height:min(72vh,820px);min-height:440px}.mx__side{align-content:center}}
+.mxp{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr))}
+.mxp>li{display:grid}
+.mxp button,.mxp .c{display:grid;gap:2px;align-content:start;text-align:left;padding:10px 12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;position:relative}
+.mxp button{cursor:pointer}.mxp button:hover{border-color:var(--accent)}.mxp button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.mxp i{display:block;aspect-ratio:4/3;border-radius:9px;background:#EEF2F8 url(img/parts.webp) no-repeat;background-size:600% 400%;margin-bottom:6px}
+.mxp b{font:800 1.25rem/1.1 var(--f-display)}.mxp span{font-size:.93rem;line-height:1.35;color:var(--ink-2)}
+.mxs{list-style:none;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.mxs li{display:grid;align-content:start;gap:8px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:var(--surface);padding-bottom:20px}
+.mxs canvas{width:100%;height:auto;aspect-ratio:4/3;background:#EEF2F8;display:block}
+.mxs h3,.mxs p,.mxs .n,.mxs .textlink{margin-inline:20px}.mxs h3{font:700 1.2rem/1.2 var(--f-display);margin-top:8px}.mxs p{color:var(--ink-2)}
+.mxs .n{font-size:.9rem;color:var(--ink-3)}.mxs .textlink{justify-self:start;background:none;border:0;cursor:pointer;padding:8px 0;font-size:.98rem}
+.mxnote{padding:16px 20px;border-radius:14px;background:var(--accent-soft);color:var(--ink-2)}.mxnote b{color:var(--ink)}
+.mxc{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.mxc a{display:grid;align-content:start;gap:8px;overflow:hidden;padding-bottom:22px}.mxc img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}.mxc h3{font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.015em;padding:8px 20px 0}.mxc p{padding-inline:20px;color:var(--ink-2)}.mxc .s{font-weight:700;color:var(--accent)}
+.mxsec{display:grid;gap:18px}.mxsec .sec-head{margin:0}
+.mxmeta{display:flex;flex-wrap:wrap;gap:8px}
+.mxgroups{gap:clamp(32px,4vw,56px)}#machines,#kit{scroll-margin-top:90px}
+@media (min-width:1150px){.mxgroups .mxc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.mx__zoom button{height:38px}}
