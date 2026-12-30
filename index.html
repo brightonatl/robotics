@@ -188,11 +188,12 @@ main{flex:1}
 .hero{position:relative;padding-block:clamp(36px,6vw,76px) clamp(48px,7vw,96px);overflow:hidden}
 .hero__traces{position:absolute;inset:0;z-index:-1;opacity:.9;pointer-events:none;-webkit-mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%)}
 .hero__traces path{fill:none;stroke:var(--line-2);stroke-width:1.3}
-/* the glow only fades in and out: cheap for the browser */
-.hero__glow{animation:glow 3.4s ease-in-out infinite alternate;will-change:opacity}
-.hero__traces .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:150 260}
-.hero__traces .pulse.b{stroke-dashoffset:-190;stroke:var(--red-fill)}
-.hero__traces .pulse.c{stroke-dashoffset:-90}
+/* moving lines: they pause while the top of the page is off the screen */
+.hero__traces .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:60 900;animation:trace 7s linear infinite}
+.hero__glow{will-change:transform}
+.hero__glow.is-off .pulse{animation-play-state:paused}
+.hero__traces .pulse.b{animation-delay:-2.4s;stroke:var(--red-fill)}
+.hero__traces .pulse.c{animation-delay:-4.6s}
 .hero__traces circle{fill:var(--bg);stroke:var(--line-2);stroke-width:1.3}
 .hero__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
 .hero__copy{display:grid;gap:26px;justify-items:start}
@@ -531,7 +532,7 @@ h1[tabindex]:focus{outline:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .is-spin .i{animation:spin .8s linear infinite}
 @keyframes shimmer{to{transform:translateX(100%)}}
-@keyframes glow{from{opacity:.15}to{opacity:.95}}
+@keyframes trace{to{stroke-dashoffset:-960}}
 /* soft change between pages */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
@@ -1110,6 +1111,8 @@ $("#toastGo").addEventListener("click",function(){store("wa_popup_v2","1");hideT
 if(!store("wa_popup_v2")){toastT=setTimeout(function(){if(!$("#page-leaderboard"))toast.classList.add("is-on")},3000)}
 
 $("#year").textContent=new Date().getFullYear();
+/* ---------- home: pause the moving lines when they are off the screen ---------- */
+(function(){var g=$(".hero__glow");if(g&&"IntersectionObserver"in window)new IntersectionObserver(function(e){g.classList.toggle("is-off",!e[e.length-1].isIntersecting)}).observe(g)})();
 observe();
 fromSaved();
 loadAll();
